@@ -3,7 +3,7 @@ Document text extraction processors.
 """
 import os
 from typing import Optional
-import PyPDF2
+from pypdf import PdfReader
 import docx
 from django.core.files.uploadedfile import UploadedFile
 
@@ -37,7 +37,7 @@ class DocumentProcessor:
         text = []
         try:
             with open(file_path, 'rb') as file:
-                pdf_reader = PyPDF2.PdfReader(file)
+                pdf_reader = PdfReader(file)
                 for page in pdf_reader.pages:
                     page_text = page.extract_text()
                     if page_text:
