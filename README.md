@@ -1,5 +1,11 @@
 # Adaptive MCQ Exam Backend
 
+[![CI/CD Pipeline](https://github.com/talhamasood0000/edu-climb-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/talhamasood0000/edu-climb-ai/actions/workflows/ci.yml)
+[![Python Version](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/)
+[![Django Version](https://img.shields.io/badge/django-5.0-green.svg)](https://www.djangoproject.com/)
+[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
 An AI-driven adaptive multiple-choice question (MCQ) examination system. Teachers upload topic documents, which are processed into embeddings. Students take exams where AI generates questions of increasing complexity based on their performance.
 
 ## Features
@@ -469,6 +475,68 @@ echo $GROQ_API_KEY
 ```
 
 Check available models in Groq dashboard and update `GROQ_MODEL_NAME`.
+
+## CI/CD & Code Quality
+
+This project uses **GitHub Actions** for continuous integration and deployment.
+
+### Automated Checks
+
+Every push and pull request automatically runs:
+
+✅ **Linting**
+- Black (code formatting)
+- isort (import sorting)
+- Flake8 (code quality)
+
+✅ **Testing**
+- Full test suite (71 tests)
+- Coverage reporting
+- PostgreSQL + Redis services
+
+✅ **Security**
+- Dependency vulnerability scanning (Safety)
+- Security linting (Bandit)
+
+✅ **Docker**
+- Image build validation
+
+### Running Locally
+
+**Install dev dependencies:**
+```bash
+pip install -r requirements-dev.txt
+```
+
+**Format code:**
+```bash
+black .
+isort .
+```
+
+**Run linting:**
+```bash
+flake8 .
+```
+
+**Security checks:**
+```bash
+safety check
+bandit -r . -ll
+```
+
+**Pre-commit hooks:**
+```bash
+# Install
+pre-commit install
+
+# Run on all files
+pre-commit run --all-files
+```
+
+### CI/CD Documentation
+
+For detailed CI/CD setup, workflow configuration, and troubleshooting, see [CI_CD.md](CI_CD.md).
 
 ## Production Deployment
 

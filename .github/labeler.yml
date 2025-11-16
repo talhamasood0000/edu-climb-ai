@@ -1,0 +1,36 @@
+# Auto-labeler configuration for PRs
+
+documentation:
+  - '**/*.md'
+  - 'docs/**/*'
+
+tests:
+  - 'tests/**/*'
+  - '**/*test*.py'
+  - 'conftest.py'
+
+ci/cd:
+  - '.github/**/*'
+  - '.pre-commit-config.yaml'
+  - 'Dockerfile'
+  - 'docker-compose.yml'
+
+dependencies:
+  - 'requirements*.txt'
+  - 'pyproject.toml'
+  - 'setup.cfg'
+
+core:
+  - 'core/**/*'
+
+ai:
+  - 'ai/**/*'
+
+ingest:
+  - 'ingest/**/*'
+
+config:
+  - 'config/**/*'
+
+migrations:
+  - '**/migrations/**/*'

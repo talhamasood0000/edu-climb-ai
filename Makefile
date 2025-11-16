@@ -2,6 +2,8 @@
 
 help:
 	@echo "Available commands:"
+	@echo ""
+	@echo "Docker & Services:"
 	@echo "  make build           - Build Docker containers"
 	@echo "  make up              - Start all services"
 	@echo "  make down            - Stop all services"
@@ -9,17 +11,36 @@ help:
 	@echo "  make logs            - View logs (all services)"
 	@echo "  make logs-web        - View web service logs"
 	@echo "  make logs-worker     - View worker service logs"
+	@echo "  make flower          - Start Flower monitoring"
+	@echo ""
+	@echo "Database:"
 	@echo "  make migrate         - Run database migrations"
 	@echo "  make makemigrations  - Create new migrations"
-	@echo "  make shell           - Open Django shell"
 	@echo "  make dbshell         - Open database shell"
+	@echo "  make showmigrations  - Show migration status"
+	@echo ""
+	@echo "Django:"
+	@echo "  make shell           - Open Django shell"
 	@echo "  make createsuperuser - Create a superuser"
+	@echo "  make collectstatic   - Collect static files"
+	@echo "  make check           - Run Django system checks"
+	@echo ""
+	@echo "Testing:"
 	@echo "  make test            - Run tests"
 	@echo "  make test-cov        - Run tests with coverage"
+	@echo ""
+	@echo "Code Quality:"
+	@echo "  make format          - Format code (black + isort)"
+	@echo "  make lint            - Lint code (flake8)"
+	@echo "  make lint-all        - Run all linting checks"
+	@echo "  make security        - Run security checks (bandit + safety)"
+	@echo "  make pre-commit-install - Install pre-commit hooks"
+	@echo "  make pre-commit-run  - Run pre-commit on all files"
+	@echo "  make ci-local        - Run full CI pipeline locally"
+	@echo ""
+	@echo "Utilities:"
 	@echo "  make clean           - Clean up containers and volumes"
-	@echo "  make format          - Format code with black"
-	@echo "  make lint            - Lint code with flake8"
-	@echo "  make flower          - Start Flower monitoring"
+	@echo "  make dev-setup       - Initial development setup"
 	@echo "  make reindex-topic   - Reindex topic (use TOPIC_ID=X)"
 
 build:
@@ -73,9 +94,31 @@ clean:
 
 format:
 	docker-compose exec web black .
+	docker-compose exec web isort .
 
 lint:
 	docker-compose exec web flake8 .
+
+lint-all:
+	docker-compose exec web black --check .
+	docker-compose exec web isort --check-only .
+	docker-compose exec web flake8 .
+
+security:
+	docker-compose exec web bandit -r . -ll
+	docker-compose exec web safety check
+
+pre-commit-install:
+	docker-compose exec web pre-commit install
+
+pre-commit-run:
+	docker-compose exec web pre-commit run --all-files
+
+ci-local:
+	@echo "Running CI checks locally..."
+	@make lint-all
+	@make test-cov
+	@make security
 
 flower:
 	docker-compose --profile monitoring up -d flower
