@@ -8,6 +8,13 @@ This project uses **GitHub Actions** for continuous integration and continuous d
 
 ### 1. Main CI/CD Pipeline (`.github/workflows/ci.yml`)
 
+**Latest Action Versions:**
+- `actions/checkout@v4`
+- `actions/setup-python@v5`
+- `actions/upload-artifact@v4`
+- `docker/setup-buildx-action@v4`
+- `codecov/codecov-action@v4`
+
 Runs on:
 - Push to `main`, `develop`, and `claude/**` branches
 - Pull requests to `main` and `develop`
