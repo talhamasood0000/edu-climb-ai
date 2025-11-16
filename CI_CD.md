@@ -12,7 +12,7 @@ This project uses **GitHub Actions** for continuous integration and continuous d
 - `actions/checkout@v4`
 - `actions/setup-python@v5`
 - `actions/upload-artifact@v4`
-- `docker/setup-buildx-action@v4`
+- `docker/setup-buildx-action@v3`
 - `codecov/codecov-action@v4`
 
 Runs on:
