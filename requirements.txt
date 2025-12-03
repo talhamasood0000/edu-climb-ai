@@ -6,7 +6,7 @@ django-cors-headers==4.4.0
 django-environ==0.11.2
 
 # Database
-psycopg2-binary==2.9.9
+psycopg2-binary==2.9.11
 pgvector==0.3.2
 
 # Celery & Redis
